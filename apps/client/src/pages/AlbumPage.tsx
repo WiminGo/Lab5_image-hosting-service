@@ -1,5 +1,6 @@
-import { useParams, useNavigate } from 'react-router-dom'
 import { ImageCard } from '@image-host/ui'
+import { useParams, useNavigate } from 'react-router-dom'
+
 import { getAlbumById } from '../data/mockData'
 
 const AlbumPage = () => {

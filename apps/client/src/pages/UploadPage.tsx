@@ -1,5 +1,7 @@
 import { useState } from 'react'
+
 import { Button, Input, FileUpload, Select } from '@image-host/ui'
+
 import { albums } from '../data/mockData'
 
 const UploadPage = () => {

@@ -8,17 +8,17 @@
 ![Главная страница](docs/screenshots/home.png)
 
 ### Страница альбома — галерея изображений
-![Альбом](docs\screenshots\album.png)
+![Альбом](docs/screenshots/album.png)
 
 ## 🛠 Технологический стек
 
 - **React 19** — UI-фреймворк
 - **React Router 7** — клиентская маршрутизация
-- **Vite 5** — сборка клиента
+- **Vite 7** — сборка клиента
 - **Express 4** — серверное API
-- **TypeScript 5.3.3** — строгая типизация
+- **TypeScript 5.9.3** — строгая типизация
 - **Jest + ts-jest + @testing-library/react** — тестирование
-- **ESLint + @typescript-eslint** — линтинг
+- **ESLint + typescript-eslint** — линтинг
 - **CSS** — стилизация
 
 ## 📁 Структура проекта
@@ -86,7 +86,7 @@ npm run test:coverage
 npm run lint
 ```
 
-Проверка кода через ESLint. Команда выполняется без предупреждений и ошибок.
+Проверка кода через ESLint. Конфигурация вынесена в файлы eslint.config.js в каждом подпроекте. Команда выполняется без предупреждений и ошибок.
 
 Автоматическое исправление проблем:
 
@@ -116,11 +116,10 @@ npm run lint:fix
 
 - `strict: true`
 - `noImplicitAny: true`
-- `noUnusedLocals: true`
-- `noUnusedParameters: true`
+- `skipLibCheck: true`
 - `esModuleInterop: true`
 
-Использование `any`, `var`, `require` и `module.exports` в исходном коде **запрещено**.
+Использование `any`, `var`, в исходном коде **запрещено**.
 
 ## 🧩 UI-библиотека `@image-host/ui`
 

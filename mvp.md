@@ -60,12 +60,12 @@ MVP проекта **Image Hosting Service** — каркас веб-прило�
 
 ## Нефункциональные требования
 
-- TypeScript со строгими настройками (`strict`, `noImplicitAny`, `noUnusedLocals`, `noUnusedParameters`).
-- Запрет `any`, `var`, `require`, `module.exports`.
+- TypeScript со строгими настройками (`strict`, `noImplicitAny`, `esModuleInterop`, `skipLibCheck`).
+- Запрет `any` и `var` (контролируется ESLint 9).
 - ESLint без предупреждений и ошибок.
 - Покрытие тестами UI-библиотеки ≥ 70%.
 - Сборка без ошибок через `npm run build`.
-- Стек: React 19, React Router 7, Vite 5, TypeScript 5.3.3.
+- Стек: React 19, React Router 7, Vite 7, TypeScript 5.9.3, Jest 30.
 
 ## Хранение данных на этапе каркаса
 

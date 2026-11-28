@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+
 import { AlbumCard, Button, Input } from '@image-host/ui'
+import { useNavigate } from 'react-router-dom'
+
 import { albums } from '../data/mockData'
 
 const HomePage = () => {

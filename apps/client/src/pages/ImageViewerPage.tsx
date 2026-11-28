@@ -1,5 +1,5 @@
-import { useParams, useNavigate } from 'react-router-dom'
 import { Button } from '@image-host/ui'
+import { useParams, useNavigate } from 'react-router-dom'
 
 const ImageViewerPage = () => {
   const { id } = useParams<{ id: string }>()

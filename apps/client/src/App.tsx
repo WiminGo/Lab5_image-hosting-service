@@ -1,9 +1,10 @@
-import { Routes, Route, Link, useNavigate } from 'react-router-dom'
 import { Header } from '@image-host/ui'
-import HomePage from './pages/HomePage'
+import { Routes, Route, Link, useNavigate } from 'react-router-dom'
+
 import AlbumPage from './pages/AlbumPage'
-import UploadPage from './pages/UploadPage'
+import HomePage from './pages/HomePage'
 import ImageViewerPage from './pages/ImageViewerPage'
+import UploadPage from './pages/UploadPage'
 
 function App() {
   const navigate = useNavigate()
