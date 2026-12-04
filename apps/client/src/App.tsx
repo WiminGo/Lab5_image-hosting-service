@@ -1,0 +1,30 @@
+import { Header } from '@image-host/ui'
+import { Routes, Route, Link, useNavigate } from 'react-router-dom'
+
+import AlbumPage from './pages/AlbumPage'
+import HomePage from './pages/HomePage'
+import ImageViewerPage from './pages/ImageViewerPage'
+import UploadPage from './pages/UploadPage'
+
+function App() {
+  const navigate = useNavigate()
+
+  return (
+    <div className="app">
+      <Header title="Image Hosting" onLogoClick={() => navigate('/')}>
+        <Link to="/">Альбомы</Link>
+        <Link to="/upload">Загрузить</Link>
+      </Header>
+      <main className="app__content">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/album/:id" element={<AlbumPage />} />
+          <Route path="/upload" element={<UploadPage />} />
+          <Route path="/image/:id" element={<ImageViewerPage />} />
+        </Routes>
+      </main>
+    </div>
+  )
+}
+
+export default App
