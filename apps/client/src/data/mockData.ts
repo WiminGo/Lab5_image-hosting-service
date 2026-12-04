@@ -16,22 +16,22 @@ export const albums: Album[] = [
   {
     id: '1',
     title: 'Летние каникулы',
-    coverUrl: '',
+    coverUrl: 'https://via.placeholder.com/400x300?text=Обложка',
     images: [
-      { id: '1-1', src: '', title: 'Пляж', albumId: '1' },
-      { id: '1-2', src: '', title: 'Закат', albumId: '1' },
-      { id: '1-3', src: '', title: 'Море', albumId: '1' }
+      { id: '1-1', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Пляж', albumId: '1' },
+      { id: '1-2', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Закат', albumId: '1' },
+      { id: '1-3', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Море', albumId: '1' }
     ]
   },
   {
     id: '2',
     title: 'Природа',
-    coverUrl: '',
+    coverUrl: 'https://via.placeholder.com/400x300?text=Обложка',
     images: [
-      { id: '2-1', src: '', title: 'Лес', albumId: '2' },
-      { id: '2-2', src: '', title: 'Горы', albumId: '2' },
-      { id: '2-3', src: '', title: 'Озеро', albumId: '2' },
-      { id: '2-4', src: '', title: 'Река', albumId: '2' }
+      { id: '2-1', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Лес', albumId: '2' },
+      { id: '2-2', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Горы', albumId: '2' },
+      { id: '2-3', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Озеро', albumId: '2' },
+      { id: '2-4', src: 'https://via.placeholder.com/400x400?text=Фото', title: 'Река', albumId: '2' }
     ]
   }
 ]
