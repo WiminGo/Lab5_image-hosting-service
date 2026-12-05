@@ -17,7 +17,10 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitAny": true,
     "esModuleInterop": true,
-    "types": ["vite/client", "jest", "node", "@testing-library/jest-dom"]
+    "types": ["vite/client", "jest", "node", "@testing-library/jest-dom"],
+    "paths": {
+      "@image-host/ui": ["../../packages/ui/src/index.ts"]
+    }
   },
   "include": ["src"]
 }
