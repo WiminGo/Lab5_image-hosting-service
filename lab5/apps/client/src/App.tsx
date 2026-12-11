@@ -4,6 +4,7 @@ import { Routes, Route, Link, useNavigate } from 'react-router-dom'
 import AlbumPage from './pages/AlbumPage'
 import HomePage from './pages/HomePage'
 import ImageViewerPage from './pages/ImageViewerPage'
+import NotFoundPage from './pages/NotFoundPage'
 import UploadPage from './pages/UploadPage'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Route path="/album/:id" element={<AlbumPage />} />
           <Route path="/upload" element={<UploadPage />} />
           <Route path="/image/:id" element={<ImageViewerPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
     </div>

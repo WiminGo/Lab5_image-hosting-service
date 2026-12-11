@@ -5,16 +5,81 @@
 Проект **Image Hosting Service** — это веб-приложение для организации и хранения изображений в виде альбомов. На этапе каркаса реализована базовая структура с работающей навигацией, mock-данными и полноценным UI. 
 
 ## Структура
+### 1.1. Структура папок apps/client/
+```text
+apps/client/
+├── src/
+│ ├── data/ # Mock-данные приложения
+│ │ └── mockData.ts # Альбомы и изображения
+│ ├── pages/ # Страницы приложения
+│ │ ├── HomePage.tsx # Список альбомов
+│ │ ├── AlbumPage.tsx # Галерея изображений альбома
+│ │ └── UploadPage.tsx # Страница загрузки (заглушка)
+│ ├── App.tsx # Корневой компонент с роутером
+│ ├── App.test.tsx # Тесты корневого компонента
+│ ├── main.tsx # Точка входа (рендер в DOM)
+│ ├── setupTests.ts # Настройка тестового окружения
+│ └── index.css # Глобальные стили
+├── index.html # HTML-шаблон Vite
+├── vite.config.ts # Конфигурация Vite (алиас @image-host/ui)
+├── tsconfig.json # Конфигурация TypeScript (client)
+├── tsconfig.node.json # Конфигурация TypeScript (для Vite-конфига)
+├── jest.config.cjs # Конфигурация Jest
+├── eslint.config.js # Конфигурация ESLint
+└── package.json # Зависимости клиента
+```
+
+### 1.2. Структура папок apps/server/
+```text
+apps/server/
+├── src/
+│ ├── index.ts # Точка входа (запуск Express-сервера)
+│ └── index.test.ts # Тесты сервера
+├── tsconfig.json # Конфигурация TypeScript
+├── jest.config.cjs # Конфигурация Jest
+├── eslint.config.js # Конфигурация ESLint
+└── package.json # Зависимости сервера
+```
+
+### 1.3. Структура папок packages/ui/
+```text
+packages/ui/
+├── src/
+│ ├── components/ # UI-компоненты
+│ │ ├── AlbumCard.tsx # Карточка альбома с обложкой и счётчиком
+│ │ ├── AlbumCard.test.tsx
+│ │ ├── Button.tsx # Кнопка с состояниями disabled/onClick
+│ │ ├── Button.test.tsx
+│ │ ├── FileUpload.tsx # Зона выбора файла
+│ │ ├── FileUpload.test.tsx
+│ │ ├── Header.tsx # Шапка приложения
+│ │ ├── Header.test.tsx
+│ │ ├── ImageCard.tsx # Карточка изображения с заголовком
+│ │ ├── ImageCard.test.tsx
+│ │ ├── Input.tsx # Текстовое поле с label и placeholder
+│ │ ├── Input.test.tsx
+│ │ ├── Select.tsx # Выпадающий список
+│ │ └── Select.test.tsx
+│ ├── index.ts # Публичный API библиотеки (barrel export)
+│ └── setupTests.ts # Настройка тестового окружения
+├── tsconfig.json # Конфигурация TypeScript
+├── jest.config.cjs # Конфигурация Jest
+├── eslint.config.js # Конфигурация ESLint
+└── package.json # Зависимости UI-библиотеки
+```
+
+### Корень репозитория
 ```text
 image-hosting-service/
-├── apps/
-│ ├── client/ # SPA на React 19 + Vite
-│ └── server/ # REST API на Express
-├── packages/
-│ └── ui/ # Библиотека переиспользуемых React-компонентов
-├── architecture.md # Данный документ
+├── apps/ # Приложения (client, server)
+├── packages/ # Переиспользуемые пакеты (ui)
+├── docs/ # Скриншоты и дополнительная документация
+├── .gitignore
+├── architecture.md # Архитектура проекта (этот файл)
 ├── mvp.md # Функциональные требования к MVP
-└── README.md # Описание проекта и инструкции
+├── package.json # Корневой package.json с workspaces
+├── package-lock.json # Lock-файл зависимостей
+└── README.md # Главный README
 ```
 
 ## Технологический стек
@@ -56,6 +121,7 @@ image-hosting-service/
 | Просмотр | `ImageViewerPage.tsx` | Полноразмерный предпросмотр изображения |
 
 ## Структура роутинга
+### Маршруты
 
 | Маршрут | Страница | Описание |
 |---|---|---|
@@ -63,6 +129,29 @@ image-hosting-service/
 | `/album/:id` | `AlbumPage` | Изображения конкретного альбома |
 | `/upload` | `UploadPage` | Форма загрузки нового изображения |
 | `/image/:id` | `ImageViewerPage` | Просмотр изображения в полном размере |
+| `*` | `NotFoundPage` | Страница 404 для несуществующих маршрутов |
+
+### Вложенность маршрутов
+
+Маршруты организованы через вложенную структуру с общим лейаутом:
+
+```tsx
+<div className="app">
+  <Header title="Image Hosting" onLogoClick={() => navigate('/')}>
+    <Link to="/">Альбомы</Link>
+    <Link to="/upload">Загрузить</Link>
+  </Header>
+  <main className="app__content">
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/album/:id" element={<AlbumPage />} />
+      <Route path="/upload" element={<UploadPage />} />
+      <Route path="/image/:id" element={<ImageViewerPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  </main>
+</div>
+```
 
 ## Взаимодействие проектов
 
